@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Parthiv Gupta, a full-stack and AI/ML software engineer building fast backend systems and practical AI products.">
+  <title>Parthiv Gupta · Software Engineer</title>
+  <script>
+    try {
+      if (localStorage.getItem('profile-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch { /* Keep the light default if the browser blocks storage. */ }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --teal: #0e3b43;
+      --pine: #357266;
+      --ash: #a3bbad;
+      --olive: #65532f;
+      --walnut: #312509;
+      --page: #f6f5ed;
+      --edge: #e0e9e0;
+      --paper: #fffefa;
+      --heading: var(--teal);
+      --text: var(--walnut);
+      --accent: var(--pine);
+      --subtle: #54675e;
+      --line: #dce4db;
+      --tint: #f2f6f1;
+      --hover: #e5eee6;
+      --button: var(--teal);
+      --button-ink: #fffefa;
+      --dot: #37815e;
+      --away: #a77630;
+      --pattern: #3572661a;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--edge);
+      color: var(--text);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #102f33;
+      --edge: #081d22;
+      --paper: var(--teal);
+      --heading: #f6f4e8;
+      --text: #cedbd2;
+      --accent: #abd7c3;
+      --subtle: var(--ash);
+      --line: #39605e;
+      --tint: #163437;
+      --hover: #23504e;
+      --button: #b6d5c5;
+      --button-ink: #082d33;
+      --dot: #85d8ad;
+      --away: #d7ae6a;
+      --pattern: #a3bbad12;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 32px 16px;
+      background:
+        radial-gradient(circle, var(--pattern) .8px, transparent 1px) center / 20px 20px,
+        radial-gradient(ellipse at 50% 40%, var(--page) 20%, var(--edge) 100%);
+    }
+    h1, p { margin: 0; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 600;
+      border: 1px solid transparent;
+      color: inherit;
+      transition: background-color .16s, border-color .16s, color .16s;
+    }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .icon {
+      width: 1.15em;
+      height: 1.15em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .profile {
+      width: min(100%, 564px);
+      min-width: 0;
+      overflow: hidden;
+      position: relative;
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: 0 22px 56px -18px #0e3b4338, 0 5px 14px #0e3b4309, 0 0 0 1px #0e3b4312;
+    }
+    .profile::before {
+      content: "";
+      display: block;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pine) 0% 65%, var(--olive) 95%);
+    }
+    .cover {
+      display: block;
+      width: 100%;
+      height: clamp(136px, 30vw, 174px);
+      --sky: #d3e2d7;
+      --horizon: #fff0cd;
+      --sun: #dfaa63;
+      --clouds: #fff9e5;
+      --far: #a6bca9;
+      --middle: #719d8c;
+      --near: var(--pine);
+      --shore: #21585a;
+      --trees: var(--teal);
+      --lake: #b1cfbf;
+      --glint: #fff4ce;
+    }
+    [data-theme="dark"] .cover {
+      --sky: #0b222e;
+      --horizon: #5d8079;
+      --sun: #ffedbf;
+      --clouds: #8ba69e;
+      --far: #466b67;
+      --middle: #2d5858;
+      --near: #194349;
+      --shore: #102e35;
+      --trees: #081e28;
+      --lake: #537c78;
+      --glint: #c2d8c2;
+    }
+    [data-theme="light"] .night, [data-theme="dark"] .day { display: none; }
+    .theme {
+      position: absolute;
+      top: 20px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      color: var(--heading);
+      background: var(--paper);
+      box-shadow: 0 2px 7px #0e3b431a;
+    }
+    .theme:focus-visible { outline-color: white; box-shadow: 0 0 0 6px var(--teal); }
+    .content { padding: 0 36px 30px; }
+    .intro {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: -49px;
+      position: relative;
+    }
+    .monogram {
+      width: 104px;
+      aspect-ratio: 1;
+      border: 5px solid var(--paper);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--teal);
+      color: #fdf7e7;
+      font: 42px/1 Georgia, serif;
+      letter-spacing: -2px;
+      padding-right: 2px;
+    }
+    [data-theme="dark"] .monogram {
+      background: var(--walnut);
+      box-shadow: inset 0 0 0 1px var(--olive);
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      background: var(--tint);
+      padding: 8px 13px;
+      gap: 10px;
+      font-size: .8125rem;
+      font-weight: 500;
+      color: var(--subtle);
+      margin-top: 57px;
+      border-radius: 24px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    #availability { display: flex; align-items: center; gap: 8px; color: var(--heading); }
+    #availability::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--away);
+    }
+    #availability.available::before { background: var(--dot); }
+    time {
+      border-left: 1px solid var(--line);
+      padding-left: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    h1 {
+      font: bold clamp(2.1rem, 7vw, 2.875rem)/1.1 Georgia, "Times New Roman", serif;
+      color: var(--heading);
+      letter-spacing: -.04em;
+      margin: 16px 0 7px;
+    }
+    .role {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.45;
+      letter-spacing: -.018em;
+    }
+    .bio { margin-top: 11px; line-height: 1.6; text-wrap: pretty; }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 23px;
+    }
+    .skill {
+      background: var(--tint);
+      color: var(--heading);
+      font-size: .9rem;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 9px 16px;
+      min-height: 40px;
+    }
+    .skill svg { width: 20px; height: 20px; color: var(--accent); }
+    .skill[aria-expanded="true"] { background: var(--hover); border-color: var(--accent); }
+    #skill-note {
+      margin-top: 14px;
+      font-size: .93rem;
+      line-height: 1.5;
+      padding-left: 13px;
+      border-left: 3px solid var(--pine);
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding-top: 23px;
+      margin-top: 28px;
+      border-top: 1px solid var(--line);
+      font-size: .91rem;
+    }
+    .email {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .email .icon { color: var(--accent); width: 19px; height: 19px; }
+    .copy {
+      padding: 12px 18px;
+      background: var(--button);
+      color: var(--button-ink);
+      border-radius: 11px;
+      white-space: nowrap;
+    }
+    .toast {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 92vw;
+      padding: 12px 20px;
+      color: var(--button-ink);
+      background: var(--button);
+      font-size: .9rem;
+      font-weight: 600;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px #081d2226;
+      text-align: center;
+      pointer-events: none;
+    }
+    .toast:empty { display: none; }
+    @media (hover: hover) {
+      .skill:hover, .theme:hover { background: var(--hover); border-color: var(--accent); }
+      .copy:hover { background: var(--pine); color: white; }
+      .email:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    }
+    @media (max-width: 550px) {
+      body { padding: 20px 14px; }
+      .profile { border-radius: 20px; }
+      .content { padding: 0 22px 24px; }
+      .intro { margin-top: -39px; }
+      .monogram { width: 84px; font-size: 33px; border-width: 4px; }
+      .status { margin-top: 48px; font-size: .75rem; padding: 7px 10px; gap: 7px; }
+      time { padding-left: 7px; }
+      .theme { top: 15px; right: 12px; }
+      .role { font-size: 1rem; text-wrap: balance; }
+      .bio { font-size: .95rem; }
+      .skills { gap: 7px; margin-top: 20px; }
+      .skill { padding: 8px 11px; gap: 6px; font-size: .835rem; }
+      .skill svg { width: 17px; height: 17px; }
+      footer { flex-direction: column; padding-top: 18px; margin-top: 22px; gap: 16px; }
+      .copy { width: 100%; }
+    }
+    @media (max-width: 375px) {
+      .content { padding-inline: 15px; }
+      .skill { padding-inline: 8px; font-size: .78rem; gap: 4px; }
+      .status { font-size: .69rem; padding-inline: 8px; }
+      .email { font-size: .84rem; gap: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+</head>
+<body>
+  <main class="profile" aria-labelledby="name">
+    <!-- All parts of the landscape use the active theme's palette. -->
+    <svg class="cover" viewBox="0 0 600 184" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="var(--sky)"/>
+          <stop offset=".68" stop-color="var(--horizon)"/>
+        </linearGradient>
+        <linearGradient id="water" x2="0" y2="1">
+          <stop stop-color="var(--horizon)"/>
+          <stop offset="1" stop-color="var(--lake)"/>
+        </linearGradient>
+        <filter id="grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/>
+        </filter>
+        <path id="fir" d="M0 0 -1 7 -4 12 -2 11 -6 18 -3 17 -8 24 -4 23 -10 31 -5 29 -11 36 -6 35 -13 43 -7 41 -14 50 -6 48 -12 54 -2 52 -1 60 1 60 2 52 13 55 8 49 15 51 7 41 12 43 6 35 11 37 6 29 9 30 4 23 8 25 3 17 6 18 2 11 4 12 1 7Z"/>
+      </defs>
+      <path fill="url(#sky)" d="M0 0H600V184H0Z"/>
+      <circle cx="378" cy="62" r="30" fill="var(--sun)"/>
+      <g class="night" fill="#fff9e5">
+        <circle cx="108" cy="25" r="1"/><circle cx="239" cy="42" r="1.2"/>
+        <circle cx="301" cy="15" r=".9"/><circle cx="433" cy="33" r="1.1"/>
+        <circle cx="480" cy="14" r=".8"/><circle cx="188" cy="17" r=".7"/>
+        <circle cx="64" cy="39" r=".9"/><circle cx="327" cy="55" r=".8"/>
+      </g>
+      <path fill="var(--clouds)" opacity=".53" d="M0 29L130 33 52 35 161 38 0 39ZM411 51L505 47 600 42V50L490 53 525 49ZM285 65L362 61 386 63ZM57 55L213 52 179 55Z"/>
+      <path class="day" d="M210 36q5-1 9 4 2-6 8-7m12 14q4-1 7 3 2-4 6-5m-62 4q4 0 6 3 1-4 5-5" stroke="var(--teal)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path fill="var(--far)" d="M0 69 53 49 84 60 119 46 152 65 162 66 184 79 222 69 245 75 277 66 301 76 312 74 345 85 384 77 406 68 425 71 459 54 483 64 507 57 600 82V145H0Z"/>
+      <path fill="var(--middle)" d="M0 46Q38 48 65 59L86 62 119 73 136 73 178 89 199 87 231 94 290 86 309 91 339 93 359 99 422 84 454 84 502 66 566 48 600 47V146H0Z"/>
+      <path fill="var(--near)" d="M0 62 52 69 91 80 126 82 170 99 210 102 230 109Q310 127 393 103L422 97 447 95 518 71 572 67 600 57V148H0Z"/>
+      <path fill="url(#water)" d="M0 125H600V184H0Z"/>
+      <path fill="var(--shore)" d="M0 69 61 86 103 92 147 108 185 112 229 123 307 131 211 133 256 140 0 156ZM600 75 524 91 476 107 455 110 419 120 357 127 423 129 391 134 600 139Z"/>
+      <path fill="var(--glint)" opacity=".83" d="M311 129h44l-14 2ZM273 136h101l-54 2ZM310 141h112l-90 2ZM247 146h97l-45 2ZM296 151h88l-44 2ZM369 155h59l-32 1ZM220 160h131l-45 2ZM307 166h116l-78 2ZM255 174h132l-48 2ZM365 180h70l-45 2Z"/>
+      <g fill="var(--trees)">
+        <path d="M0 116 91 130 173 143 209 156 222 163 280 174 299 184H0ZM600 100 538 124 484 141 448 147 413 157 470 162 362 184H600Z"/>
+        <g id="forest"></g>
+      </g>
+      <path filter="url(#grain)" opacity=".17" d="M0 0H600V184H0Z" style="mix-blend-mode:soft-light"/>
+    </svg>
+    <button type="button" class="theme" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="icon day" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>
+      <svg class="icon night" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+
+    <div class="content">
+      <div class="intro">
+        <div class="monogram" aria-hidden="true">PG</div>
+        <div class="status">
+          <span id="availability">Local time</span>
+          <time id="ist" aria-label="India Standard Time">IST</time>
+        </div>
+      </div>
+      <h1 id="name">Parthiv Gupta</h1>
+      <p class="role">Software Engineer (Full-Stack &amp; AI/ML)</p>
+      <p class="bio">I build fast backend systems and practical AI products.</p>
+
+      <div class="skills" role="group" aria-label="Skills">
+        <button class="skill" type="button" aria-expanded="false" aria-controls="skill-note"
+          data-note="I use Python to automate data processing and build AI pipelines.">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 1Q7 1 7 4v2h5v1H5Q1 7 1 12t4 5h1v-2a4 4 0 0 1 4-4h4q3 0 3-3V4q0-3-5-3ZM9.6 3a1 1 0 1 0 0 2 1 1 0 1 0 0-2"/>
+            <path fill-rule="evenodd" opacity=".76" transform="rotate(180 12 12)" d="M12 1Q7 1 7 4v2h5v1H5Q1 7 1 12t4 5h1v-2a4 4 0 0 1 4-4h4q3 0 3-3V4q0-3-5-3ZM9.6 3a1 1 0 1 0 0 2 1 1 0 1 0 0-2"/>
+          </svg>Python
+        </button>
+        <button class="skill" type="button" aria-expanded="false" aria-controls="skill-note"
+          data-note="I use FastAPI to build low-latency APIs that serve AI models.">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 1 0 22 11 11 0 1 1 0-22ZM13.5 3.5 6 13h5l-1 7.5 8-10h-5.5Z"/></svg>FastAPI
+        </button>
+        <button class="skill" type="button" aria-expanded="false" aria-controls="skill-note"
+          data-note="I use React to build responsive dashboards and interactive AI tools.">
+          <svg viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+            <circle r="1.5" fill="currentColor"/><ellipse rx="11" ry="4.2"/>
+            <ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/>
+          </svg>React
+        </button>
+      </div>
+      <p id="skill-note" role="status" hidden></p>
+
+      <footer>
+        <a class="email" href="mailto:parthivguptashahganj@gmail.com">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+          <span>parthivguptashahganj@gmail.com</span>
+        </a>
+        <button type="button" class="copy">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg>
+          Copy Email
+        </button>
+      </footer>
+    </div>
+  </main>
+  <div class="toast" role="status"></div>
+  <script>
+    // Repeat a single pine silhouette at fixed intervals along each bank.
+    const forest = document.querySelector('#forest');
+    for (const side of [0, 600]) {
+      for (let i = 0; i < 36; i++) {
+        const x = i * (side ? 5 : 6);
+        const height = (1 - i / 38) * (28 + 65 * Math.sin(i * 1.3 + side) ** 6);
+        const base = side ? 109 + x * .28 : 123 + x * .24;
+        const tree = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        tree.setAttribute('href', '#fir');
+        tree.setAttribute('transform', `translate(${Math.abs(side - x)} ${base - height}) scale(${height / 75} ${height / 60})`);
+        forest.append(tree);
+      }
+    }
+
+    const root = document.documentElement;
+    const themeButton = document.querySelector('.theme');
+    function updateThemeLabel() {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      themeButton.title = `Switch to ${next} mode`;
+      themeButton.setAttribute('aria-label', themeButton.title);
+    }
+    updateThemeLabel();
+    themeButton.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      updateThemeLabel();
+      try { localStorage.setItem('profile-theme', root.dataset.theme); }
+      catch { /* The theme still works for this visit. */ }
+    });
+
+    // Daily availability in India Standard Time, using 24-hour values.
+    const startHour = 9;
+    const endHour = 18;
+    const clock = document.querySelector('#ist');
+    const availability = document.querySelector('#availability');
+    const ist = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    });
+    availability.parentElement.title = `Daily availability: ${startHour}:00–${endHour}:00 IST`;
+    function updateClock() {
+      const now = new Date();
+      const [hours, minutes] = ist.format(now).split(':');
+      const hour = Number(hours);
+      const available = hour >= startHour && hour < endHour;
+      clock.dateTime = `${hours}:${minutes}`;
+      clock.textContent = `${hour % 12 || 12}:${minutes} ${hour < 12 ? 'AM' : 'PM'} IST`;
+      clock.setAttribute('aria-label', clock.textContent);
+      availability.textContent = available ? 'Available' : 'Away';
+      availability.classList.toggle('available', available);
+      setTimeout(updateClock, (60 - now.getSeconds()) * 1000 - now.getMilliseconds());
+    }
+    updateClock();
+
+    const skills = document.querySelectorAll('.skill');
+    const note = document.querySelector('#skill-note');
+    for (const skill of skills) {
+      skill.addEventListener('click', () => {
+        const opening = skill.getAttribute('aria-expanded') === 'false';
+        skills.forEach(button => button.setAttribute('aria-expanded', 'false'));
+        skill.setAttribute('aria-expanded', String(opening));
+        note.hidden = !opening;
+        note.textContent = opening ? skill.dataset.note : '';
+      });
+    }
+
+    const email = document.querySelector('.email span');
+    const toast = document.querySelector('.toast');
+    let toastTimer;
+    document.querySelector('.copy').addEventListener('click', async () => {
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(email.textContent);
+        copied = true;
+      } catch {
+        // Some browsers restrict the Clipboard API for local files.
+        const selection = window.getSelection();
+        selection.selectAllChildren(email);
+        try { copied = document.execCommand('copy'); } catch { /* Keep selected for manual copy. */ }
+        if (copied) selection.removeAllRanges();
+      }
+      clearTimeout(toastTimer);
+      toast.textContent = copied ? 'Email copied!' : 'Email selected. Use your device’s Copy command.';
+      toastTimer = setTimeout(() => { toast.textContent = ''; }, copied ? 2000 : 4000);
+    });
+  </script>
+</body>
+</html>
